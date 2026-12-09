@@ -128,6 +128,30 @@ like a branch's publication; TMerge replays affected agent branches on a standby
 session, so the person never waits and never sees tentative state. External effects, such as an email,
 wait in an outbox until their branch publishes, so none is sent twice or for work that is thrown away.
 
+## See It Run
+
+Both clips are real screen recordings of live TMerge runs on TClone, at normal speed; we only added labels
+and an event log.
+In the first, two Claude Code branches work on one LibreOffice Calc workbook. Branch A adds a Profit
+column and publishes first. Branch B's read of the sheet now includes Profit, so TMerge replays B on the
+new head: it reuses B's opening model reply and calls the model again only after the changed read.
+
+<video controls muted playsinline preload="metadata" poster="/videos/tmerge/agents-poster.png" style="width:100%;border-radius:6px;">
+  <source src="/videos/tmerge/agents.mp4" type="video/mp4">
+</video>
+<p align="center"><em>Two Claude Code branches in one Calc workbook. The bottom right lists TMerge's events as they
+happen.</em></p>
+
+In the second, a scripted person types a budget change into a LibreOffice Writer document while an agent
+plans against the old budget. The person's edit commits at once, with no wait. The agent replays on a
+standby copy, makes one new model call, and publishes a plan that fits the new budget.
+
+<video controls muted playsinline preload="metadata" poster="/videos/tmerge/person-poster.png" style="width:100%;border-radius:6px;">
+  <source src="/videos/tmerge/person.mp4" type="video/mp4">
+</video>
+<p align="center"><em>A person and an agent in one Writer document. The person's typing never stalls, and the
+published document keeps both changes.</em></p>
+
 ## How Well Does It Work?
 
 We evaluate TMerge on 40 task groups from OSWorld, WebArena, WorkBench, AppWorld and TerminalBench,
