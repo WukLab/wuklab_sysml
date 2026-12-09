@@ -142,15 +142,16 @@ new head: it reuses B's opening model reply and calls the model again only after
 <p align="center"><em>Two Claude Code branches in one Calc workbook. The bottom right lists TMerge's events as they
 happen.</em></p>
 
-In the second, a scripted person types a budget change into a LibreOffice Writer document while an agent
-plans against the old budget. The person's edit commits at once, with no wait. The agent replays on a
-standby copy, makes one new model call, and publishes a plan that fits the new budget.
+In the second, an agent adds a Total row and a bar chart to a LibreOffice Calc expense sheet. Meanwhile, a
+scripted person types a new row, Travel 4,800. The person's edit commits at once, with no wait. The agent's
+private draft, five bars and a total of 4,600, is now stale. TMerge replays the agent on a standby copy, and
+after one new model call it publishes a six-bar chart with a total of 9,400.
 
-<video controls muted playsinline preload="metadata" poster="/videos/tmerge/person-poster.png" style="width:100%;border-radius:6px;">
-  <source src="/videos/tmerge/person.mp4" type="video/mp4">
+<video controls muted playsinline preload="metadata" poster="/videos/tmerge/person-calc-poster.png" style="width:100%;border-radius:6px;">
+  <source src="/videos/tmerge/person-calc.mp4" type="video/mp4">
 </video>
-<p align="center"><em>A person and an agent in one Writer document. The person's typing never stalls, and the
-published document keeps both changes.</em></p>
+<p align="center"><em>A person and an agent in one Calc sheet. The person's typing never stalls, and the
+published sheet keeps both changes.</em></p>
 
 ## How Well Does It Work?
 
