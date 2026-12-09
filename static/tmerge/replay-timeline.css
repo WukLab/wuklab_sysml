@@ -5,6 +5,9 @@
 #tmerge-anim .tm-btn:hover{border-color:var(--tm-accent)}
 #tmerge-anim .tm-btn.tm-active{background:var(--tm-accent);border-color:var(--tm-accent);color:#fff}
 #tmerge-anim .tm-btn.tm-play{font-weight:600}
+#tmerge-anim .tm-speed{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;margin:-2px 0 10px;font-size:13px;color:var(--tm-muted)}
+#tmerge-anim .tm-speed span{margin-right:4px}
+#tmerge-anim .tm-btn.tm-sm{font-size:12.5px;padding:3px 8px}
 #tmerge-anim .tm-stage{background:var(--tm-panel);border:1px solid var(--tm-grid);border-radius:8px;padding:10px 8px 6px}
 #tmerge-anim .tm-title{font-weight:600;font-size:16px;text-align:center;margin:0 0 2px}
 #tmerge-anim .tm-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}

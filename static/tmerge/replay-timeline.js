@@ -148,8 +148,9 @@
   }
   function setMode(i){ cur = i; t = 0; saidIdx = -1; titleEl.textContent = MODES[i].name;
     root.querySelectorAll('[data-mode]').forEach(function(b){ b.classList.toggle('tm-active', +b.dataset.mode === i); }); draw(); }
-  var SPEED = 1.6; // time units per second between captions
-  function readMs(i){ var s = i < 0 ? '' : MODES[cur].say[i][1].replace(/<[^>]+>/g, ''); return Math.max(1400, Math.min(4200, 38 * s.length)); }
+  var SPEED = 1.6, BASE = 1.25, rate = 1; // time units per second; BASE speeds the whole figure up, rate is the reader's choice
+  function fac(){ return BASE * rate; }
+  function readMs(i){ var s = i < 0 ? '' : MODES[cur].say[i][1].replace(/<[^>]+>/g, ''); return Math.max(1400, Math.min(4200, 38 * s.length)) / fac(); }
   function frame(now){
     if (!playing) return;
     var dt = Math.min(0.5, (now - last) / 1000); last = now;
@@ -158,9 +159,9 @@
     if (t < m.end) {
       // Advance, but stop at the next caption and hold it long enough to read.
       var next = m.end; m.say.forEach(function(s){ if (s[0] > t && s[0] < next) next = s[0]; });
-      var nt = Math.min(next, t + dt * SPEED);
+      var nt = Math.min(next, t + dt * SPEED * fac());
       t = nt; draw();
-      if (t >= m.end) { markDone(cur); holdUntil = now + readMs(saidIdx) + 1200; }
+      if (t >= m.end) { markDone(cur); holdUntil = now + readMs(saidIdx) + 1200 / fac(); }
       else if (t >= next) { holdUntil = now + readMs(saidIdx); }
     }
     else if (now >= holdUntil) {
@@ -180,6 +181,11 @@
     start(true, 0);
   });
   root.querySelectorAll('[data-mode]').forEach(function(b){ b.addEventListener('click', function(){ start(false, +b.dataset.mode); }); });
+  root.querySelectorAll('[data-speed]').forEach(function(b){ b.addEventListener('click', function(){
+    var old = fac(); rate = +b.dataset.speed; var now = performance.now();
+    if (holdUntil > now) holdUntil = now + (holdUntil - now) * old / fac();
+    root.querySelectorAll('[data-speed]').forEach(function(o){ o.classList.toggle('tm-active', o === b); o.setAttribute('aria-pressed', o === b); });
+  }); });
   setMode(0);
   if (reduce) { MODES.forEach(function(_, i){ markDone(i); }); setMode(3); t = MODES[3].end; draw(); return; }
   // Start playing the first time the figure scrolls into view.

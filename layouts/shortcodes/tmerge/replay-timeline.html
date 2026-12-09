@@ -1,11 +1,17 @@
 <div id="tmerge-anim" class="tmerge-anim" role="figure" aria-label="Animated timeline of two branches, A and B, under serial execution, replay at publication, early invalidation, and full TMerge with speculative reordering.">
-<link rel="stylesheet" href="/tmerge/replay-timeline.css?v=4">
+<link rel="stylesheet" href="/tmerge/replay-timeline.css?v=5">
 <div class="tm-controls">
   <button type="button" class="tm-btn tm-play" data-act="play">&#9654; Play all</button>
   <button type="button" class="tm-btn" data-mode="0">(a) Serial</button>
   <button type="button" class="tm-btn" data-mode="1">(b) Replay at publication</button>
   <button type="button" class="tm-btn" data-mode="2">(c) Early invalidation</button>
   <button type="button" class="tm-btn" data-mode="3">(d) TMerge</button>
+</div>
+<div class="tm-speed" role="group" aria-label="Animation speed"><span>Speed</span>
+  <button type="button" class="tm-btn tm-sm" data-speed="0.5" aria-pressed="false">0.5&times;</button>
+  <button type="button" class="tm-btn tm-sm tm-active" data-speed="1" aria-pressed="true">1&times;</button>
+  <button type="button" class="tm-btn tm-sm" data-speed="1.5" aria-pressed="false">1.5&times;</button>
+  <button type="button" class="tm-btn tm-sm" data-speed="2" aria-pressed="false">2&times;</button>
 </div>
 <div class="tm-stage">
   <p class="tm-title"></p>
@@ -20,5 +26,5 @@
   <span><span class="tm-sw" style="background:var(--tm-fenced);border:1px dashed var(--tm-stale-stroke)"></span>losing order (fenced)</span>
 </div>
 <div class="tm-summary"></div>
-<script src="/tmerge/replay-timeline.js?v=4" defer></script>
+<script src="/tmerge/replay-timeline.js?v=5" defer></script>
 </div>

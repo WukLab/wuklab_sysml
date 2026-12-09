@@ -85,11 +85,12 @@ Validated replay needs no read or write sets and no undo actions. Every effect c
 on the head, so the workspace always holds a state that running the branches one at a time could have
 produced.
 
-![TMerge architecture](/images/tmerge/overview.png)
-<p align="center"><em>TMerge's architecture. Each branch runs on its own TClone fork (1). Harnesses reach
-applications through TMerge's tool server and the model through its gateway, which record every tool call
-and every model request (2). The publication authority, the only component that changes the head,
-receives each finished branch's trace (3), replays it on the head, and publishes the result (4).</em></p>
+{{< tmerge/architecture >}}
+<p align="center"><em>TMerge's architecture, step by step (Figure 3 in the paper). Each branch runs on its own
+TClone fork (1). Harnesses reach applications through TMerge's tool server and the model through its gateway,
+which record every tool call and model request (2). The publication authority, the only component that changes
+the head, receives each finished branch's trace (3), replays it on the head, and publishes the result (4). Use
+Back and Next to move between steps.</em></p>
 
 TMerge works with **unmodified harnesses**. To replay a Claude Code branch, it restarts the harness in a
 fresh session on the replay fork, and the gateway answers each request that matches the draft's next one
