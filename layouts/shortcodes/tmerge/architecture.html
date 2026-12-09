@@ -1,0 +1,30 @@
+<div id="tmerge-arch" class="tmerge-arch" role="figure" aria-label="Animated walk-through of TMerge's architecture: TClone forks the live workspace for each branch, the tool server and model gateway record every call, and the publication authority promotes the first branch and replays the second on the new head, reusing recorded model replies until a tool result changes.">
+<link rel="stylesheet" href="/tmerge/architecture.css?v=1">
+<div class="ta-controls">
+  <button type="button" class="ta-btn ta-play" data-act="play">&#9654; Play</button>
+  <button type="button" class="ta-btn" data-act="prev" aria-label="Previous step">&#9664; Back</button>
+  <button type="button" class="ta-btn" data-act="next" aria-label="Next step">Next &#9654;</button>
+  <span class="ta-step"></span>
+</div>
+<div class="ta-speed" role="group" aria-label="Animation speed"><span>Speed</span>
+  <button type="button" class="ta-btn ta-sm" data-speed="0.5" aria-pressed="false">0.5&times;</button>
+  <button type="button" class="ta-btn ta-sm ta-active" data-speed="1" aria-pressed="true">1&times;</button>
+  <button type="button" class="ta-btn ta-sm" data-speed="1.5" aria-pressed="false">1.5&times;</button>
+  <button type="button" class="ta-btn ta-sm" data-speed="2" aria-pressed="false">2&times;</button>
+</div>
+<div class="ta-stage">
+  <div class="ta-scroll"><svg viewBox="0 0 760 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
+  <p class="ta-say" aria-live="polite"></p>
+</div>
+<div class="ta-legend">
+  <span><span class="ta-sw" style="background:var(--ta-A)"></span>branch A</span>
+  <span><span class="ta-sw" style="background:var(--ta-B)"></span>branch B</span>
+  <span><span class="ta-sw" style="background:var(--ta-P)"></span>person</span>
+  <span><span class="ta-sw" style="background:var(--ta-panel);border:2px solid var(--ta-muted);box-sizing:border-box"></span>reply</span>
+  <span><span class="ta-swr" style="background:var(--ta-model);border:1px solid var(--ta-accent)"></span>recorded model call</span>
+  <span><span class="ta-swr" style="background:var(--ta-accent)"></span>reply reused</span>
+  <span><span class="ta-swr" style="border:2px solid var(--ta-red);box-sizing:border-box"></span>changed tool result</span>
+</div>
+<noscript><img src="/images/tmerge/overview.png" alt="TMerge architecture" style="width:100%"></noscript>
+<script src="/tmerge/architecture.js?v=1" defer></script>
+</div>
